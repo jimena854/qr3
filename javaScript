@@ -1,0 +1,21 @@
+document.addEventListener('DOMContentLoaded', (event) => {
+    const html5QrCode = new Html5Qrcode("reader");
+    const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+        /* handle successful scans */
+        document.getElementById('result').textContent = `Resultado: ${decodedText}`;
+        html5QrCode.stop().then((ignore) => {
+          // QR Code scanning is stopped.
+        }).catch((err) => {
+          // Stop failed, handle it.
+        });
+    };
+
+    const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+
+    // Solicita permiso para la cámara y comienza a escanear.
+    html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback)
+        .catch(err => {
+            console.log("No se pudo iniciar el escáner.", err);
+            document.getElementById('result').textContent = `Error: No se pudo acceder a la cámara.`;
+        });
+});
